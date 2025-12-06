@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import Menu from "./components/Menu/Menu.tsx";
 
 const App = () => {
     interface Order {
@@ -19,14 +20,7 @@ const App = () => {
                 <p>Заказов нет</p>
             </div>
 
-            <div className='menuDiv'>
-                <button className='foodButton'>Hamburger</button>
-                <button className='foodButton'>Coffee</button>
-                <button className='foodButton'>Cheeseburger</button>
-                <button className='foodButton'>Tea</button>
-                <button className='foodButton'>Fries</button>
-                <button className='foodButton'>Beer</button>
-            </div>
+            <Menu />
         </div>
     </>
   )

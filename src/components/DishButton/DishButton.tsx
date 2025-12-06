@@ -10,7 +10,7 @@ const DishButton: React.FC<Props> = ({ name, price }) => {
     return (
         <button className='foodButton'>
             <p className='foodTitle'>{name}</p>
-            <p className='foodPrice'>{price}</p>
+            <p className='foodPrice'>Price: {price} som</p>
         </button>
     );
 };
