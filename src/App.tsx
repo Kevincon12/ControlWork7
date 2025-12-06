@@ -7,11 +7,23 @@ const App = () => {
         id: string;
         name: string;
         price: number;
-        total: number;
+        quantity: number;
     }
 
     const [order, setOrder] = useState<Order[]>([]);
 
+    const clickAndMakeOrder = (item: { id: string; name: string; price: number }) => {
+        const newOrder = [...order];
+
+        const foundOrder = newOrder.find((order) => order.id === item.id);
+        if (foundOrder) {
+            foundOrder.quantity += 1;
+        } else {
+            newOrder.push({...item, quantity: 1});
+        }
+
+        setOrder(newOrder);
+    };
 
     return (
     <>
@@ -20,7 +32,7 @@ const App = () => {
                 <p>Заказов нет</p>
             </div>
 
-            <Menu />
+            <Menu/>
         </div>
     </>
   )

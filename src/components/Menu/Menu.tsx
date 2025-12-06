@@ -10,8 +10,12 @@ const menuMassive = [
     {id: 'beer', name: 'Beer', price: 120},
 ]
 
+interface MenuProps {
+    onAdd: (id: string, name: string, price: number) => void;
+}
 
-const Menu = () => {
+
+const Menu: React.FC<MenuProps> = ({onAdd}) => {
     return (
         <div className='menuDiv'>
             {menuMassive.map(dish => (
@@ -20,6 +24,7 @@ const Menu = () => {
                     id={dish.id}
                     name={dish.name}
                     price={dish.price}
+                    onAdd={onAdd}
                 />
             ))}
         </div>
