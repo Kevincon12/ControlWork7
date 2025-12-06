@@ -49,3 +49,35 @@
     margin: 4px 0 0 0;
     text-align: center;
 }
+
+.orderType{
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.orderInfoString {
+    font-size: 16px;
+    margin: 5px 0;
+    padding: 5px 10px;
+    background: #e0f7fa;
+    border-radius: 6px;
+}
+
+.deleteBtn {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.deleteBtn:hover {
+    background: #ff4c4c;
+}
+

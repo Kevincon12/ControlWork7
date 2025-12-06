@@ -12,27 +12,46 @@ const App = () => {
 
     const [order, setOrder] = useState<Order[]>([]);
 
-    const clickAndMakeOrder = (item: { id: string; name: string; price: number }) => {
-        const newOrder = [...order];
+    const clickAndMakeOrder = (id: string, name: string, price: number) => {
+        setOrder(prevOrder => {
+            const existing = prevOrder.find(o => o.id === id);
 
-        const foundOrder = newOrder.find((order) => order.id === item.id);
-        if (foundOrder) {
-            foundOrder.quantity += 1;
-        } else {
-            newOrder.push({...item, quantity: 1});
-        }
-
-        setOrder(newOrder);
+            if (existing) {
+                return prevOrder.map(o =>
+                    o.id === id ? { ...o, quantity: o.quantity + 1 } : o
+                );
+            } else {
+                return [...prevOrder, { id, name, price, quantity: 1 }];
+            }
+        });
     };
+
+
 
     return (
     <>
         <div className='mainDiv'>
             <div className='orderDiv'>
-                <p>Заказов нет</p>
+                {order.length === 0 ? (
+                    <p className='emptyOrder'>Order is empty. Please add something.</p>
+                ) : (
+                    <>
+                        {order.map((order) => (
+                            <div key={order.id} className='orderType'>
+                                <p className='orderInfoString'>{order.name} x {order.quantity} {order.price} som</p>
+                                <button type='button' className='deleteBtn'>Remove order</button>
+                            </div>
+                        ))}
+
+                        <p className='totalSum'>
+                            Total - {order.reduce((acc, item) => acc + item.price * item.quantity,
+                            0)} som</p>
+                    </>
+                )
+                }
             </div>
 
-            <Menu/>
+            <Menu onAdd={clickAndMakeOrder}/>
         </div>
     </>
   )
