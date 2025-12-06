@@ -27,6 +27,11 @@ const App = () => {
     };
 
 
+    const removeOrder = (id: string) => {
+        const copyOrder = [...order].filter(o => o.id !== id);
+        setOrder(copyOrder);
+    }
+
 
     return (
     <>
@@ -39,7 +44,11 @@ const App = () => {
                         {order.map((order) => (
                             <div key={order.id} className='orderType'>
                                 <p className='orderInfoString'>{order.name} x {order.quantity} {order.price} som</p>
-                                <button type='button' className='deleteBtn'>Remove order</button>
+                                <button
+                                    type='button'
+                                    className='deleteBtn'
+                                    onClick={() => removeOrder(order.id)
+                                }>Remove order</button>
                             </div>
                         ))}
 

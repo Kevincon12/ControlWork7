@@ -81,3 +81,8 @@
     background: #ff4c4c;
 }
 
+.totalSum{
+    border-top: 2px solid black;
+    padding-top: 15px;
+}
+
